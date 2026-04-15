@@ -62,12 +62,19 @@ const playbackRateDisplay = document.getElementById("playbackRateDisplay");
 let segments = [];
 let currentSegment = {};
 let videoIndex = 1;
+let inputFileName = "input"; // <-- EZ AZ ÚJ
 
 video.playbackRate = 1;
 
 videoFile.addEventListener("change", (e) => {
   const file = e.target.files[0];
-  if (file) video.src = URL.createObjectURL(file);
+  if (file) {
+    video.src = URL.createObjectURL(file);
+
+    // fájlnév eltárolása kiterjesztés nélkül
+    const name = file.name;
+    inputFileName = name.substring(0, name.lastIndexOf(".")) || name;
+  }
 });
 
 video.setAttribute("tabindex", "-1");
@@ -95,7 +102,8 @@ saveTimestampBtn.addEventListener("click", () => {
     const c3 = row.insertCell();
 
     c1.textContent = String(videoIndex).padStart(3, "0");
-    c1.contentEditable = "true";(3, "0");
+    c1.contentEditable = "true";
+
     c2.textContent = current;
     c3.textContent = "";
 
@@ -143,7 +151,7 @@ generateBtn.addEventListener("click", () => {
   }
 
   segments.forEach(seg => {
-    ffmpegText += `ffmpeg -ss ${seg.start} -to ${seg.end} -i x.mp4 -c copy ${seg.index}.mp4\n\n`;
+    ffmpegText += `ffmpeg -ss ${seg.start} -to ${seg.end} -i ${inputFileName}.mp4 -c copy ${seg.index}.mp4\n\n`;
   });
 
   ffmpegOutput.value = ffmpegText.trim();

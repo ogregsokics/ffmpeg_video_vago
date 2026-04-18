@@ -151,7 +151,7 @@ generateBtn.addEventListener("click", () => {
   }
 
   segments.forEach(seg => {
-    ffmpegText += `ffmpeg -ss ${seg.start} -to ${seg.end} -i ${inputFileName}.mp4 -c copy ${seg.index}.mp4\n\n`;
+    ffmpegText += `ffmpeg -ss ${seg.start} -to ${seg.end} -i x.mp4 -c copy ${seg.index}.mp4\n\n`;
   });
 
   ffmpegOutput.value = ffmpegText.trim();
